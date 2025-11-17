@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+  
+  patient-service:
+    build: ./patient-service
+    container_name: patient-service
+    ports:
+      - "6000:6000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+  doctor-service:
+    build: ./doctor-service
+    container_name: doctor-service
+    ports:
+      - "7000:7000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+  appointment-service:
+    build: ./appointment-service
+    container_name: appointment-service
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: hms-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: hospital_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - hms_db_data:/var/lib/postgresql/data
+
+volumes:
+  hms_db_data:
